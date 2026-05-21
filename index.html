@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Architecture & Planning Club 2026/2027</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Cairo',sans-serif;
+      background:#f4f4f2;
+      overflow:hidden;
+      height:100vh;
+      color:#111;
+    }
+
+    /* =========================
+       MAIN SCREEN
+    ========================== */
+
+    .hero{
+      position:relative;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      background:
+      radial-gradient(circle at top left,#ffffff 0%,#f2f2f2 45%,#ececec 100%);
+    }
+
+    /* Minimal abstract circles */
+    .bg-shapes div{
+      position:absolute;
+      border:2px solid rgba(0,0,0,0.06);
+      border-radius:50%;
+    }
+
+    .shape1{
+      width:300px;
+      height:300px;
+      left:-80px;
+      top:-50px;
+    }
+
+    .shape2{
+      width:250px;
+      height:250px;
+      left:18%;
+      top:20%;
+    }
+
+    .shape3{
+      width:400px;
+      height:400px;
+      right:-120px;
+      top:-80px;
+    }
+
+    .shape4{
+      width:220px;
+      height:220px;
+      right:25%;
+      bottom:-70px;
+    }
+
+    /* OLD GUY */
+    .oldman{
+      position:absolute;
+      right:0;
+      bottom:0;
+      height:92%;
+      z-index:5;
+      object-fit:contain;
+      filter:grayscale(100%);
+    }
+
+    /* SPEECH */
+    .speech{
+      position:absolute;
+      top:12%;
+      right:25%;
+      background:rgba(255,255,255,0.7);
+      backdrop-filter:blur(12px);
+      border:2px solid rgba(0,0,0,0.1);
+      border-radius:30px;
+      padding:28px 40px;
+      z-index:10;
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    .speech::after{
+      content:'';
+      position:absolute;
+      bottom:-12px;
+      right:60px;
+      width:25px;
+      height:25px;
+      background:white;
+      transform:rotate(45deg);
+      border-right:2px solid rgba(0,0,0,0.1);
+      border-bottom:2px solid rgba(0,0,0,0.1);
+    }
+
+    .speech h1{
+      font-size:clamp(28px,3vw,52px);
+      color:#2e2e2e;
+      direction:rtl;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+
+    /* =========================
+       BALLOON
+    ========================== */
+
+    .balloon-container{
+      position:absolute;
+      left:30%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      z-index:20;
+      cursor:pointer;
+    }
+
+    .balloon{
+      width:220px;
+      height:270px;
+      border-radius:50%;
+      position:relative;
+
+      background:
+      radial-gradient(circle at 30% 30%, #8b8b8b 0%, #4e4e4e 60%, #222 100%);
+
+      box-shadow:
+      inset -20px -20px 40px rgba(0,0,0,.25),
+      inset 10px 10px 20px rgba(255,255,255,.1),
+      0 20px 40px rgba(0,0,0,.15);
+
+      animation:float 4s ease-in-out infinite;
+      transition:.25s ease;
+    }
+
+    .balloon:hover{
+      transform:scale(1.05);
+    }
+
+    .balloon::after{
+      content:'';
+      position:absolute;
+      bottom:-18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:30px;
+      height:30px;
+      background:#2c2c2c;
+      border-radius:0 0 50% 50%;
+    }
+
+    .string{
+      width:2px;
+      height:140px;
+      background:rgba(0,0,0,0.2);
+      margin:auto;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-18px);
+      }
+    }
+
+    /* CLICK TEXT */
+    .click-text{
+      position:absolute;
+      width:100%;
+      text-align:center;
+      margin-top:18px;
+      color:#555;
+      font-size:14px;
+      letter-spacing:3px;
+      text-transform:uppercase;
+    }
+
+    /* =========================
+       SECOND SCREEN
+    ========================== */
+
+    .reveal{
+      position:fixed;
+      inset:0;
+      background:#f4f4f2;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      pointer-events:none;
+      transition:1s ease;
+      z-index:100;
+    }
+
+    .reveal.show{
+      opacity:1;
+      pointer-events:all;
+    }
+
+    .content{
+      width:90%;
+      max-width:1200px;
+      text-align:center;
+      transform:translateY(40px);
+      opacity:0;
+      transition:1s ease;
+    }
+
+    .reveal.show .content{
+      transform:translateY(0);
+      opacity:1;
+    }
+
+    .team-img{
+      width:100%;
+      border-radius:28px;
+      box-shadow:
+      0 30px 60px rgba(0,0,0,0.15);
+    }
+
+    .title{
+      margin-top:35px;
+      font-size:clamp(28px,4vw,58px);
+      font-weight:900;
+      color:#1d1d1d;
+      direction:rtl;
+    }
+
+    .subtitle{
+      margin-top:12px;
+      font-size:18px;
+      color:#666;
+      letter-spacing:2px;
+    }
+
+    /* POP EFFECT */
+
+    .pop{
+      animation:pop .45s forwards;
+    }
+
+    @keyframes pop{
+      0%{
+        transform:scale(1);
+        opacity:1;
+      }
+
+      100%{
+        transform:scale(2.5);
+        opacity:0;
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .oldman{
+        height:65%;
+        right:-20%;
+      }
+
+      .speech{
+        right:5%;
+        top:7%;
+        padding:20px 24px;
+      }
+
+      .balloon-container{
+        left:35%;
+      }
+
+      .balloon{
+        width:160px;
+        height:200px;
+      }
+
+      .title{
+        font-size:34px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN SCREEN -->
+  <section class="hero">
+
+    <div class="bg-shapes">
+      <div class="shape1"></div>
+      <div class="shape2"></div>
+      <div class="shape3"></div>
+      <div class="shape4"></div>
+    </div>
+
+    <!-- OLD MAN -->
+    <img src="oldguy.png" class="oldman">
+
+    <!-- SPEECH -->
+    <div class="speech">
+      <h1>افققققعهااااا؟</h1>
+    </div>
+
+    <!-- BALLOON -->
+    <div class="balloon-container" id="trigger">
+
+      <div class="balloon" id="balloon"></div>
+      <div class="string"></div>
+
+      <div class="click-text">
+        POP THE BALLOON
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- REVEAL SCREEN -->
+  <section class="reveal" id="reveal">
+
+    <div class="content">
+
+      <img src="groupphoto.jpg" class="team-img">
+
+      <div class="title">
+        صوتولنا لنادي العمارة والتخطيط 2026 / 2027
+      </div>
+
+      <div class="subtitle">
+        ARCHITECTURE & PLANNING CLUB
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+
+    const trigger = document.getElementById("trigger");
+    const balloon = document.getElementById("balloon");
+    const reveal = document.getElementById("reveal");
+
+    trigger.addEventListener("click", () => {
+
+      balloon.classList.add("pop");
+
+      navigator.vibrate?.(100);
+
+      setTimeout(() => {
+        reveal.classList.add("show");
+      }, 350);
+
+    });
+
+  </script>
+
+</body>
+</html>
